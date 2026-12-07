@@ -157,7 +157,6 @@
       transform: scale(1.02);
     }
 
-    /* Bandeau anti-erreur de salle */
     .room-banner {
       background: #fff8e7;
       border: 2px solid #f39c12;
@@ -181,7 +180,6 @@
       margin-top: 2px;
     }
 
-    /* Formulaire */
     .form-group {
       margin-bottom: 16px;
     }
@@ -288,7 +286,6 @@
       text-align: center;
     }
 
-    /* Onglet 2 : Tableau de synthèse */
     .timestamp-box {
       display: flex;
       justify-content: space-between;
@@ -436,13 +433,11 @@
       </div>
 
       <form id="traca-form" onsubmit="submitTracaForm(event)">
-        <!-- Colonne A : Date -->
         <div class="form-group">
           <label class="form-label" for="input-date">Date du changement (Col. A)</label>
           <input type="date" id="input-date" class="form-control" required>
         </div>
 
-        <!-- Colonne B : Numéro d'inventaire Biomed (Onglet Respi) -->
         <div class="form-group">
           <label class="form-label" for="select-respi">Numéro d'inventaire Biomed du respi (Col. B)</label>
           <select id="select-respi" class="form-control" required>
@@ -450,7 +445,6 @@
           </select>
         </div>
 
-        <!-- Colonne C : Référence Tuyaux -->
         <div class="form-group">
           <label class="form-label" for="select-ref-tuyaux">Référence Tuyaux (Col. C)</label>
           <select id="select-ref-tuyaux" class="form-control" required>
@@ -460,39 +454,18 @@
           </select>
         </div>
 
-        <!-- Colonne D : Numéro de lot (4 chiffres,4 chiffres,2 chiffres) -->
         <div class="form-group">
           <label class="form-label" for="input-lot">Numéro de lot (Col. D)</label>
           <span class="form-hint">Format attendu : 4 chiffres, 4 chiffres, 2 chiffres (ex : 1111,2222,33)</span>
-          <input
-            type="text"
-            id="input-lot"
-            class="form-control"
-            placeholder="1111,2222,33"
-            maxlength="12"
-            inputmode="numeric"
-            oninput="formatLotInput(this)"
-            required
-          >
+          <input type="text" id="input-lot" class="form-control" placeholder="1111,2222,33" maxlength="12" inputmode="numeric" oninput="formatLotInput(this)" required>
         </div>
 
-        <!-- Colonne E : Date de péremption tuyaux (MM-AAAA) -->
         <div class="form-group">
           <label class="form-label" for="input-peremption">Date de péremption tuyaux (Col. E)</label>
           <span class="form-hint">Format : MM-AAAA (ex : 03-2028)</span>
-          <input
-            type="text"
-            id="input-peremption"
-            class="form-control"
-            placeholder="MM-AAAA"
-            maxlength="7"
-            inputmode="numeric"
-            oninput="formatPeremptionInput(this)"
-            required
-          >
+          <input type="text" id="input-peremption" class="form-control" placeholder="MM-AAAA" maxlength="7" inputmode="numeric" oninput="formatPeremptionInput(this)" required>
         </div>
 
-        <!-- Colonne F : Tuyaux / Filtre Machine / Capnomètre / Mapelson -->
         <div class="form-group">
           <label class="form-label">Tuyaux / Filtre Machine / Capnomètre / Mapelson (Col. F)</label>
           <div class="yesno-group" id="group-tuyaux-filtre">
@@ -502,7 +475,6 @@
           <input type="hidden" id="val-tuyaux-filtre" required>
         </div>
 
-        <!-- Colonne G : Piège à eau -->
         <div class="form-group">
           <label class="form-label">Piège à eau (Col. G)</label>
           <div class="yesno-group" id="group-piege-eau">
@@ -512,7 +484,6 @@
           <input type="hidden" id="val-piege-eau" required>
         </div>
 
-        <!-- Colonne H : Signature (Onglet IADE) -->
         <div class="form-group">
           <label class="form-label" for="select-signature">Signature IADE (Col. H)</label>
           <select id="select-signature" class="form-control" required>
@@ -521,10 +492,7 @@
         </div>
 
         <p class="validation-msg" id="form-error-msg"></p>
-
-        <button type="submit" class="btn-submit" id="btn-submit">
-          Enregistrer la traçabilité
-        </button>
+        <button type="submit" class="btn-submit" id="btn-submit">Enregistrer la traçabilité</button>
       </form>
     </div>
   </div>
@@ -693,252 +661,4 @@
       input.value = formatted;
 
       const match = /^(0[1-9]|1[0-2])-20\d{2}$/.test(formatted);
-      input.classList.toggle('valid', match);
-      input.classList.toggle('invalid', formatted.length > 0 && !match);
-    }
-
-    function selectYesNo(field, value, btn) {
-      const groupId = field === 'tuyauxFiltre' ? 'group-tuyaux-filtre' : 'group-piege-eau';
-      const hiddenId = field === 'tuyauxFiltre' ? 'val-tuyaux-filtre' : 'val-piege-eau';
-
-      const container = document.getElementById(groupId);
-      container.querySelectorAll('.btn-yesno').forEach(b => {
-        b.classList.remove('active-oui', 'active-non');
-      });
-
-      if (value === 'Oui') {
-        btn.classList.add('active-oui');
-      } else {
-        btn.classList.add('active-non');
-      }
-      document.getElementById(hiddenId).value = value;
-    }
-
-    function formatFrenchDate(isoDateStr) {
-      if (!isoDateStr) return "";
-      const [y, m, d] = isoDateStr.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-      return dateObj.toLocaleDateString('fr-FR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-    }
-
-    function submitTracaForm(event) {
-      event.preventDefault();
-      const errorMsg = document.getElementById('form-error-msg');
-      errorMsg.style.display = 'none';
-
-      if (!selectedRoom) {
-        showFormError("Veuillez sélectionner un secteur et une salle.");
-        return;
-      }
-
-      const isoDate = document.getElementById('input-date').value;
-      const respi = document.getElementById('select-respi').value;
-      const refTuyaux = document.getElementById('select-ref-tuyaux').value;
-      const lot = document.getElementById('input-lot').value.trim();
-      const peremption = document.getElementById('input-peremption').value.trim();
-      const tuyauxFiltre = document.getElementById('val-tuyaux-filtre').value;
-      const piegeEau = document.getElementById('val-piege-eau').value;
-      const signature = document.getElementById('select-signature').value;
-
-      if (!/^\d{4},\d{4},\d{2}$/.test(lot)) {
-        showFormError("Le numéro de lot doit comporter 4 chiffres,4 chiffres,2 chiffres (ex : 1111,2222,33).");
-        document.getElementById('input-lot').focus();
-        return;
-      }
-
-      if (!/^(0[1-9]|1[0-2])-20\d{2}$/.test(peremption)) {
-        showFormError("La date de péremption doit être au format MM-AAAA (ex : 03-2028).");
-        document.getElementById('input-peremption').focus();
-        return;
-      }
-
-      if (!tuyauxFiltre || !piegeEau) {
-        showFormError("Veuillez répondre Oui ou Non pour les tuyaux/filtres et le piège à eau.");
-        return;
-      }
-
-      const submitBtn = document.getElementById('btn-submit');
-      submitBtn.disabled = true;
-      document.getElementById('sync-status').innerText = "Enregistrement...";
-
-      const formData = new URLSearchParams();
-      formData.append('room', selectedRoom);
-      formData.append('date', formatFrenchDate(isoDate));
-      formData.append('respi', respi);
-      formData.append('refTuyaux', refTuyaux);
-      formData.append('lot', lot);
-      formData.append('peremption', peremption);
-      formData.append('tuyauxFiltre', tuyauxFiltre);
-      formData.append('piegeEau', piegeEau);
-      formData.append('signature', signature);
-
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formData.toString()
-      })
-      .then(() => {
-        document.getElementById('sync-status').innerText = "Enregistré (" + selectedRoom + ") !";
-        alert("Traçabilité enregistrée avec succès pour la salle " + selectedRoom + " !");
-        resetFormAfterSubmit();
-        setTimeout(fetchSheetData, 1500);
-      })
-      .catch(err => {
-        console.error("Erreur d'envoi :", err);
-        document.getElementById('sync-status').innerText = "Erreur de synchronisation";
-        showFormError("Erreur réseau lors de l'enregistrement. Vérifiez votre connexion.");
-      })
-      .finally(() => {
-        submitBtn.disabled = false;
-      });
-    }
-
-    function showFormError(msg) {
-      const errorMsg = document.getElementById('form-error-msg');
-      errorMsg.innerText = msg;
-      errorMsg.style.display = 'block';
-    }
-
-    function resetFormAfterSubmit() {
-      document.getElementById('select-respi').value = "";
-      document.getElementById('select-ref-tuyaux').value = "";
-      const lotInput = document.getElementById('input-lot');
-      lotInput.value = "";
-      lotInput.classList.remove('valid', 'invalid');
-
-      const perempInput = document.getElementById('input-peremption');
-      perempInput.value = "";
-      perempInput.classList.remove('valid', 'invalid');
-
-      document.getElementById('val-tuyaux-filtre').value = "";
-      document.getElementById('val-piege-eau').value = "";
-      document.querySelectorAll('.btn-yesno').forEach(b => b.classList.remove('active-oui', 'active-non'));
-    }
-
-    function fetchSheetData() {
-      if (!SCRIPT_URL || SCRIPT_URL === "VOTRE_URL_APPS_SCRIPT_ICI") {
-        document.getElementById('sync-status').innerText = "URL Script à configurer";
-        return;
-      }
-
-      document.getElementById('sync-status').innerText = "Synchronisation...";
-      fetch(SCRIPT_URL)
-        .then(response => response.json())
-        .then(data => {
-          if (data.respiList) {
-            populateDropdown('select-respi', data.respiList, "-- Sélectionner le respirateur --");
-          }
-          if (data.iadeList) {
-            populateDropdown('select-signature', data.iadeList, "-- Sélectionner votre nom --");
-          }
-          if (data.latestByRoom) {
-            updateSynthTable(data.latestByRoom);
-          }
-          document.getElementById('sync-status').innerText = "À jour";
-        })
-        .catch(err => {
-          console.error("Erreur de récupération :", err);
-          document.getElementById('sync-status').innerText = "Hors ligne";
-        });
-    }
-
-    function populateDropdown(selectId, items, placeholder) {
-      const select = document.getElementById(selectId);
-      const currentVal = select.value;
-      select.innerHTML = `<option value="">${placeholder}</option>`;
-      items.forEach(item => {
-        const opt = document.createElement('option');
-        opt.value = item;
-        opt.innerText = item;
-        select.appendChild(opt);
-      });
-      if (currentVal && items.includes(currentVal)) {
-        select.value = currentVal;
-      }
-    }
-
-    function renderSynthTableSkeleton() {
-      const tbody = document.getElementById('synth-tbody');
-      tbody.innerHTML = "";
-      MAPPING.forEach(item => {
-        item.rooms.forEach((room, idx) => {
-          const tr = document.createElement('tr');
-          if (idx === 0) {
-            const tdSec = document.createElement('td');
-            tdSec.className = 'sector-cell';
-            tdSec.rowSpan = item.rooms.length;
-            tdSec.innerText = item.sector;
-            tr.appendChild(tdSec);
-          }
-
-          const tdRoom = document.createElement('td');
-          tdRoom.style.fontWeight = 'bold';
-          tdRoom.innerText = room;
-          tr.appendChild(tdRoom);
-
-          ['date', 'respi', 'ref', 'lot', 'peremp', 'checks', 'sig'].forEach(col => {
-            const td = document.createElement('td');
-            td.id = `cell-${room}-${col}`;
-            td.innerText = '-';
-            tr.appendChild(td);
-          });
-
-          tbody.appendChild(tr);
-        });
-      });
-    }
-
-    function updateSynthTable(latestByRoom) {
-      Object.keys(latestByRoom).forEach(room => {
-        const info = latestByRoom[room];
-        if (!info) return;
-
-        setCellText(`cell-${room}-date`, info.date || '-');
-        setCellText(`cell-${room}-respi`, info.respi || '-');
-        setCellText(`cell-${room}-ref`, info.refTuyaux || '-');
-        setCellText(`cell-${room}-lot`, info.lot || '-');
-        setCellText(`cell-${room}-peremp`, info.peremption || '-');
-        setCellText(`cell-${room}-sig`, info.signature || '-');
-
-        const checkCell = document.getElementById(`cell-${room}-checks`);
-        if (checkCell) {
-          const fBadge = info.tuyauxFiltre === 'Oui'
-            ? '<span class="badge-ok">Circuit: Oui</span>'
-            : (info.tuyauxFiltre ? `<span class="badge-ko">Circuit: ${info.tuyauxFiltre}</span>` : '-');
-          const pBadge = info.piegeEau === 'Oui'
-            ? '<span class="badge-ok">Piège: Oui</span>'
-            : (info.piegeEau ? `<span class="badge-ko">Piège: ${info.piegeEau}</span>` : '');
-          checkCell.innerHTML = `${fBadge} ${pBadge}`;
-        }
-      });
-    }
-
-    function setCellText(id, text) {
-      const el = document.getElementById(id);
-      if (el) el.innerText = text;
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-      checkAuthOnLoad();
-      renderSectors();
-      renderSynthTableSkeleton();
-
-      const today = new Date().toLocaleDateString('fr-FR', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-      document.getElementById('timestamp-display').innerText = 'Date du jour : ' + today;
-      document.getElementById('input-date').value = new Date().toISOString().slice(0, 10);
-
-      fetchSheetData();
-    });
-  </script>
-</body>
-</html>
+      input.
