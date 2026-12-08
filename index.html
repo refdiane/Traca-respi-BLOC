@@ -135,6 +135,10 @@
     }
 
     .btn-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       padding: 12px 8px;
       border: 2px solid #dce1e7;
       border-radius: 8px;
@@ -402,7 +406,7 @@
     <img src="./logo-bloc.png" alt="Logo Traça Respi Bloc" class="app-logo">
     <div>
       <h1>Traça Respi Bloc</h1>
-      <p>Traçabilité du changement des consommables de respirateurs d'anesthésie.</p>
+      <p>Traçabilité du changement des consommables des respirateurs d'anesthésie.</p>
     </div>
   </header>
 
@@ -531,20 +535,20 @@
     const VALID_PASS = "2974";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzjEFcv7UJc2qedV60JOoKCd1F8JFBm5qRdFoTe791cUms99PTWyhSxTvaWBkOqG1wkA/exec";
 
-    const MAPPING = [
-      { sector: "Urgences", rooms: ["S1", "S2"] },
-      { sector: "Neurochir", rooms: ["S3", "S4", "S5"] },
-      { sector: "Ophtalmo", rooms: ["S6", "S7"] },
-      { sector: "Uro", rooms: ["S8", "S9", "S20"] },
-      { sector: "Traumato", rooms: ["S10", "S15", "S16"] },
-      { sector: "Ortho", rooms: ["S11", "S12", "S13", "S14"] },
-      { sector: "Rép", rooms: ["S17", "S18", "S19"] },
-      { sector: "Cardio", rooms: ["S21", "S22"] },
-      { sector: "Vasculaire", rooms: ["S23", "S24", "S25"] },
-      { sector: "Thorax", rooms: ["S26", "S27", "S28"] },
-      { sector: "SSPI Nord-Nord", rooms: ["SSPI Nord-Nord"] },
-      { sector: "NRI", rooms: ["SBiplan", "SMonoplan", "STDM"] }
-    ];
+   const MAPPING = [
+  { sector: "Urgences", icon: "🚨", rooms: ["S1", "S2"] },
+  { sector: "Neurochir", icon: "🧠", rooms: ["S3", "S4", "S5"] },
+  { sector: "Ophtalmo", icon: "👁️", rooms: ["S6", "S7"] },
+  { sector: "Uro", icon: "🚽", rooms: ["S8", "S9", "S20"] },
+  { sector: "Traumato", icon: "🔨", rooms: ["S10", "S15", "S16"] },
+  { sector: "Ortho", icon: "🦴", rooms: ["S11", "S12", "S13", "S14"] },
+  { sector: "Rép", icon: "👄", rooms: ["S17", "S18", "S19"] },
+  { sector: "Cardio", icon: "🫀", rooms: ["S21", "S22"] },
+  { sector: "Vasculaire", icon: "🩸", rooms: ["S23", "S24", "S25"] },
+  { sector: "Thorax", icon: "🫁", rooms: ["S26", "S27", "S28"] },
+  { sector: "SSPI Nord-Nord", icon: "🥶", rooms: ["SSPI Nord-Nord"] },
+  { sector: "NRI", icon: "☢️", rooms: ["SBiplan", "SMonoplan", "STDM"] }
+];
 
     let selectedSector = null;
     let selectedRoom = null;
