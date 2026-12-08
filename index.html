@@ -438,19 +438,19 @@
 
       <form id="traca-form" onsubmit="submitTracaForm(event)">
         <div class="form-group">
-          <label class="form-label" for="input-date">Date du changement (Col. A)</label>
+          <label class="form-label" for="input-date">Date du changement</label>
           <input type="date" id="input-date" class="form-control" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="select-respi">Numéro d'inventaire Biomed du respi (Col. B)</label>
+          <label class="form-label" for="select-respi">Numéro d'inventaire Biomed du respi</label>
           <select id="select-respi" class="form-control" required>
             <option value="">Chargement des respirateurs...</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="select-ref-tuyaux">Référence Tuyaux (Col. C)</label>
+          <label class="form-label" for="select-ref-tuyaux">Référence Tuyaux</label>
           <select id="select-ref-tuyaux" class="form-control" required>
             <option value="">-- Sélectionner une référence --</option>
             <option value="MP02720 [Dräger]">MP02720 [Dräger]</option>
@@ -459,19 +459,19 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="input-lot">Numéro de lot (Col. D)</label>
+          <label class="form-label" for="input-lot">Numéro de lot</label>
           <span class="form-hint">Format attendu : 4 chiffres, 4 chiffres, 2 chiffres (ex : 1111,2222,33)</span>
           <input type="text" id="input-lot" class="form-control" placeholder="1111,2222,33" maxlength="12" inputmode="numeric" oninput="formatLotInput(this)" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="input-peremption">Date de péremption tuyaux (Col. E)</label>
+          <label class="form-label" for="input-peremption">Date de péremption tuyaux</label>
           <span class="form-hint">Format : MM-AAAA (ex : 03-2028)</span>
           <input type="text" id="input-peremption" class="form-control" placeholder="MM-AAAA" maxlength="7" inputmode="numeric" oninput="formatPeremptionInput(this)" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Tuyaux / Filtre Machine / Capnomètre / Mapelson (Col. F)</label>
+          <label class="form-label">Tuyaux / Filtre Machine / Capnomètre / Mapelson</label>
           <div class="yesno-group" id="group-tuyaux-filtre">
             <button type="button" class="btn-yesno" onclick="selectYesNo('tuyauxFiltre', 'Oui', this)">Oui</button>
             <button type="button" class="btn-yesno" onclick="selectYesNo('tuyauxFiltre', 'Non', this)">Non</button>
@@ -480,7 +480,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Piège à eau (Col. G)</label>
+          <label class="form-label">Piège à eau</label>
           <div class="yesno-group" id="group-piege-eau">
             <button type="button" class="btn-yesno" onclick="selectYesNo('piegeEau', 'Oui', this)">Oui</button>
             <button type="button" class="btn-yesno" onclick="selectYesNo('piegeEau', 'Non', this)">Non</button>
@@ -489,7 +489,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="select-signature">Signature IADE (Col. H)</label>
+          <label class="form-label" for="select-signature">Signature IADE</label>
           <select id="select-signature" class="form-control" required>
             <option value="">Chargement de la liste IADE...</option>
           </select>
