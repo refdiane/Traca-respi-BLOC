@@ -657,18 +657,35 @@
       input.classList.toggle('invalid', formatted.length > 0 && !isValid);
     }
 
-    function formatPeremptionInput(input) {
-      const digits = input.value.replace(/\D/g, '').slice(0, 6);
-      let formatted = digits;
-      if (digits.length > 2) {
-        formatted = digits.slice(0, 2) + '-' + digits.slice(2, 6);
-      }
-      input.value = formatted;
+    function isPeremptionExpired(peremptionStr) {
+  const match = peremptionStr.match(/^(0[1-9]|1[0-2])-(20\d{2})$/);
+  if (!match) return false;
 
-      const match = /^(0[1-9]|1[0-2])-20\d{2}$/.test(formatted);
-      input.classList.toggle('valid', match);
-      input.classList.toggle('invalid', formatted.length > 0 && !match);
-    }
+  const month = parseInt(match[1], 10);
+  const year = parseInt(match[2], 10);
+
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth() + 1;
+
+  return year < currentYear || (year === currentYear && month < currentMonth);
+}
+
+function formatPeremptionInput(input) {
+  const digits = input.value.replace(/\D/g, '').slice(0, 6);
+  let formatted = digits;
+  if (digits.length > 2) {
+    formatted = digits.slice(0, 2) + '-' + digits.slice(2, 6);
+  }
+  input.value = formatted;
+
+  const validFormat = /^(0[1-9]|1[0-2])-20\d{2}$/.test(formatted);
+  const expired = validFormat && isPeremptionExpired(formatted);
+  const isValid = validFormat && !expired;
+
+  input.classList.toggle('valid', isValid);
+  input.classList.toggle('invalid', formatted.length > 0 && !isValid);
+}
 
     function selectYesNo(field, value, btn) {
       const groupId = field === 'tuyauxFiltre' ? 'group-tuyaux-filtre' : 'group-piege-eau';
@@ -725,6 +742,12 @@
 
       if (!/^(0[1-9]|1[0-2])-20\d{2}$/.test(peremption)) {
         showFormError("La date de péremption doit être au format MM-AAAA (ex : 03-2028).");
+        document.getElementById('input-peremption').focus();
+        return;
+      }
+
+      if (isPeremptionExpired(peremption)) {
+        showFormError("La date de péremption (" + peremption + ") est déjà dépassée.");
         document.getElementById('input-peremption').focus();
         return;
       }
