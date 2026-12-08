@@ -360,6 +360,14 @@
       font-weight: bold;
     }
 
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
     #sync-status {
       position: fixed;
       bottom: 15px;
@@ -889,30 +897,84 @@ function formatPeremptionInput(input) {
       });
     }
 
-    function updateSynthTable(latestByRoom) {
-      Object.keys(latestByRoom).forEach(room => {
-        const info = latestByRoom[room];
-        if (!info) return;
+    function parseEntryDate(dateStr) {
+  if (!dateStr) return null;
 
-        setCellText(`cell-${room}-date`, info.date || '-');
-        setCellText(`cell-${room}-respi`, info.respi || '-');
-        setCellText(`cell-${room}-ref`, info.refTuyaux || '-');
-        setCellText(`cell-${room}-lot`, info.lot || '-');
-        setCellText(`cell-${room}-peremp`, info.peremption || '-');
-        setCellText(`cell-${room}-sig`, info.signature || '-');
+  // Format ISO AAAA-MM-JJ
+  const isoMatch = String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+  }
 
-        const checkCell = document.getElementById(`cell-${room}-checks`);
-        if (checkCell) {
-          const fBadge = info.tuyauxFiltre === 'Oui'
-            ? '<span class="badge-ok">Circuit: Oui</span>'
-            : (info.tuyauxFiltre ? `<span class="badge-ko">Circuit: ${info.tuyauxFiltre}</span>` : '-');
-          const pBadge = info.piegeEau === 'Oui'
-            ? '<span class="badge-ok">Piège: Oui</span>'
-            : (info.piegeEau ? `<span class="badge-ko">Piège: ${info.piegeEau}</span>` : '');
-          checkCell.innerHTML = `${fBadge} ${pBadge}`;
-        }
-      });
+  // Format JJ/MM/AAAA ou JJ-MM-AAAA
+  const slashMatch = String(dateStr).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if (slashMatch) {
+    return new Date(Number(slashMatch[3]), Number(slashMatch[2]) - 1, Number(slashMatch[1]));
+  }
+
+  // Format français ex : "8 décembre 2026"
+  const monthsFr = {
+    janvier: 0, février: 1, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5,
+    juillet: 6, août: 7, aout: 7, septembre: 8, octobre: 9, novembre: 10, décembre: 11, decembre: 11
+  };
+  const frMatch = String(dateStr).trim().toLowerCase().match(/^(\d{1,2})\s+([a-zéûôà]+)\s+(\d{4})$/);
+  if (frMatch && monthsFr[frMatch[2]] !== undefined) {
+    return new Date(Number(frMatch[3]), monthsFr[frMatch[2]], Number(frMatch[1]));
+  }
+
+  const fallback = new Date(dateStr);
+  return isNaN(fallback.getTime()) ? null : fallback;
+}
+
+function getDaysElapsed(dateStr) {
+  const parsed = parseEntryDate(dateStr);
+  if (!parsed) return null;
+
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const entryMidnight = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+  const diffMs = todayMidnight - entryMidnight;
+
+  return Math.floor(diffMs / (1000 * 60 * 60 * 24));
+}
+
+function updateSynthTable(latestByRoom) {
+  Object.keys(latestByRoom).forEach(room => {
+    const info = latestByRoom[room];
+    if (!info) return;
+
+    const daysElapsed = getDaysElapsed(info.date);
+    const isOverdue = daysElapsed !== null && daysElapsed >= 8;
+
+    const dateCell = document.getElementById(`cell-${room}-date`);
+    if (dateCell) {
+      if (!info.date) {
+        dateCell.innerText = '-';
+      } else if (isOverdue) {
+        dateCell.innerHTML = `${info.date} <span class="badge-warn">${daysElapsed} j</span>`;
+      } else {
+        dateCell.innerText = info.date;
+      }
     }
+
+    setCellText(`cell-${room}-respi`, info.respi || '-');
+    setCellText(`cell-${room}-ref`, info.refTuyaux || '-');
+    setCellText(`cell-${room}-lot`, info.lot || '-');
+    setCellText(`cell-${room}-peremp`, info.peremption || '-');
+    setCellText(`cell-${room}-sig`, info.signature || '-');
+
+    const checkCell = document.getElementById(`cell-${room}-checks`);
+    if (checkCell) {
+      const fBadge = info.tuyauxFiltre === 'Oui'
+        ? '<span class="badge-ok">Circuit: Oui</span>'
+        : (info.tuyauxFiltre ? `<span class="badge-ko">Circuit: ${info.tuyauxFiltre}</span>` : '-');
+      const pBadge = info.piegeEau === 'Oui'
+        ? '<span class="badge-ok">Piège: Oui</span>'
+        : (info.piegeEau ? `<span class="badge-ko">Piège: ${info.piegeEau}</span>` : '');
+      checkCell.innerHTML = `${fBadge} ${pBadge}`;
+    }
+  });
+}
 
     function setCellText(id, text) {
       const el = document.getElementById(id);
