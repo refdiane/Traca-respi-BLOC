@@ -591,19 +591,19 @@
       document.getElementById(tabId).classList.add('active');
     }
 
-    function renderSectors() {
-      const grid = document.getElementById('sectors-grid');
-      grid.innerHTML = "";
-      MAPPING.forEach(item.icon => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-option';
-        btn.innerText = item.sector;
-        btn.onclick = function() { selectSector(item, btn); };
-        grid.appendChild(btn);
-      });
-    }
-
+   function renderSectors() {
+  const grid = document.getElementById('sectors-grid');
+  grid.innerHTML = "";
+  MAPPING.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-option';
+    btn.innerText = item.icon ? `${item.sector} ${item.icon}` : item.sector;
+    btn.onclick = function() { selectSector(item, btn); };
+    grid.appendChild(btn);
+  });
+}
+    
     function selectSector(item, btn) {
       document.querySelectorAll('#sectors-grid .btn-option').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
