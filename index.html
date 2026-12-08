@@ -594,7 +594,7 @@
     function renderSectors() {
       const grid = document.getElementById('sectors-grid');
       grid.innerHTML = "";
-      MAPPING.forEach(item => {
+      MAPPING.forEach(item.icon => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-option';
