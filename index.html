@@ -368,6 +368,14 @@
       font-weight: bold;
     }
 
+    .badge-trap-warn {
+      background: #ffedd5;
+      color: #9a3412;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    
     #sync-status {
       position: fixed;
       bottom: 15px;
@@ -944,13 +952,14 @@ function updateSynthTable(latestByRoom) {
     if (!info) return;
 
     const daysElapsed = getDaysElapsed(info.date);
-    const isOverdue = daysElapsed !== null && daysElapsed >= 8;
+    const isCircuitOverdue = daysElapsed !== null && daysElapsed >= 8;
+    const isTrapOverdue = daysElapsed !== null && daysElapsed >= 30;
 
     const dateCell = document.getElementById(`cell-${room}-date`);
     if (dateCell) {
       if (!info.date) {
         dateCell.innerText = '-';
-      } else if (isOverdue) {
+      } else if (isCircuitOverdue) {
         dateCell.innerHTML = `${info.date} <span class="badge-warn">${daysElapsed} j</span>`;
       } else {
         dateCell.innerText = info.date;
@@ -968,10 +977,19 @@ function updateSynthTable(latestByRoom) {
       const fBadge = info.tuyauxFiltre === 'Oui'
         ? '<span class="badge-ok">Circuit: Oui</span>'
         : (info.tuyauxFiltre ? `<span class="badge-ko">Circuit: ${info.tuyauxFiltre}</span>` : '-');
-      const pBadge = info.piegeEau === 'Oui'
-        ? '<span class="badge-ok">Piège: Oui</span>'
-        : (info.piegeEau ? `<span class="badge-ko">Piège: ${info.piegeEau}</span>` : '');
-      checkCell.innerHTML = `${fBadge} ${pBadge}`;
+
+      let pBadge = '';
+      if (info.piegeEau) {
+        const trapStatus = info.piegeEau === 'Oui'
+          ? `<span class="badge-ok">Piège: Oui</span>`
+          : `<span class="badge-ko">Piège: ${info.piegeEau}</span>`;
+        const trapAlert = isTrapOverdue
+          ? ` <span class="badge-trap-warn">Piège &gt;= 30 j (${daysElapsed} j)</span>`
+          : '';
+        pBadge = `${trapStatus}${trapAlert}`;
+      }
+
+      checkCell.innerHTML = `${fBadge} ${pBadge}`.trim();
     }
   });
 }
