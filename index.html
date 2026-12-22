@@ -4,16 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Traça Respi Bloc</title>
-
-  <!-- Icônes & Manifeste -->
   <link rel="apple-touch-icon" href="./logo-bloc.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./logo-bloc.png">
   <link rel="shortcut icon" href="./logo-bloc.png">
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Traça Respi Bloc","short_name":"Traça Bloc","start_url":"./","display":"standalone","icons":[{"src":"./logo-bloc.png","sizes":"192x192","type":"image/png"},{"src":"./logo-bloc.png","sizes":"512x512","type":"image/png"}]}'>
   <meta name="mobile-web-app-title" content="Traça Respi Bloc">
   <meta name="application-name" content="Traça Respi Bloc">
   <meta name="mobile-web-app-capable" content="yes">
-
   <style>
     :root {
       --primary-color: #d93829;
@@ -27,20 +23,8 @@
       --color-red: #d93829;
       --color-blue: #3498db;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      padding-bottom: 70px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 70px; }
     header {
       background-color: var(--primary-color);
       color: white;
@@ -50,7 +34,6 @@
       gap: 15px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
-
     .app-logo {
       width: 68px;
       height: 68px;
@@ -61,26 +44,9 @@
       flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
-
-    header h1 {
-      font-size: 1.55rem;
-      margin: 0;
-      text-align: left;
-    }
-
-    header p {
-      font-size: 0.82rem;
-      margin-top: 4px;
-      opacity: 0.95;
-      text-align: left;
-    }
-
-    nav.tabs {
-      display: flex;
-      background: #fff;
-      border-bottom: 2px solid #ddd;
-    }
-
+    header h1 { font-size: 1.55rem; margin: 0; text-align: left; }
+    header p { font-size: 0.82rem; margin-top: 4px; opacity: 0.95; text-align: left; }
+    nav.tabs { display: flex; background: #fff; border-bottom: 2px solid #ddd; }
     .tab-btn {
       flex: 1;
       padding: 13px;
@@ -92,23 +58,9 @@
       cursor: pointer;
       border-bottom: 3px solid transparent;
     }
-
-    .tab-btn.active {
-      color: var(--primary-color);
-      border-bottom-color: var(--primary-color);
-    }
-
-    .tab-content {
-      display: none;
-      padding: 15px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
+    .tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+    .tab-content { display: none; padding: 15px; max-width: 960px; margin: 0 auto; }
+    .tab-content.active { display: block; }
     .step-box {
       background: var(--card-bg);
       border-radius: 10px;
@@ -116,7 +68,6 @@
       margin-bottom: 15px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
-
     .step-title {
       font-size: 1rem;
       font-weight: bold;
@@ -127,13 +78,7 @@
       border-radius: 6px;
       color: var(--secondary-color);
     }
-
-    .grid-buttons {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 10px;
-    }
-
+    .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
     .btn-option {
       display: flex;
       align-items: center;
@@ -149,18 +94,13 @@
       text-align: center;
       transition: all 0.15s ease;
     }
-
-    .btn-option:hover {
-      border-color: var(--secondary-color);
-    }
-
+    .btn-option:hover { border-color: var(--secondary-color); }
     .btn-option.selected {
       border-color: var(--primary-color);
       background-color: #fdecea;
       color: var(--primary-color);
       transform: scale(1.02);
     }
-
     .room-banner {
       background: #fff8e7;
       border: 2px solid #f39c12;
@@ -169,40 +109,11 @@
       margin-bottom: 16px;
       text-align: center;
     }
-
-    .room-banner .label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      color: #7f8c8d;
-      font-weight: bold;
-    }
-
-    .room-banner .value {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--primary-color);
-      margin-top: 2px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-label {
-      display: block;
-      font-weight: bold;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-      color: #2c3e50;
-    }
-
-    .form-hint {
-      display: block;
-      font-size: 0.78rem;
-      color: #7f8c8d;
-      margin-bottom: 6px;
-    }
-
+    .room-banner .label { font-size: 0.8rem; text-transform: uppercase; color: #7f8c8d; font-weight: bold; }
+    .room-banner .value { font-size: 1.35rem; font-weight: 900; color: var(--primary-color); margin-top: 2px; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-weight: bold; font-size: 0.92rem; margin-bottom: 6px; color: #2c3e50; }
+    .form-hint { display: block; font-size: 0.78rem; color: #7f8c8d; margin-bottom: 6px; }
     .form-control {
       width: 100%;
       padding: 11px 12px;
@@ -212,26 +123,10 @@
       background: #fff;
       color: #1e293b;
     }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--secondary-color);
-    }
-
-    .form-control.invalid {
-      border-color: var(--color-red);
-      background-color: #fff5f5;
-    }
-
-    .form-control.valid {
-      border-color: var(--color-green);
-    }
-
-    .yesno-group {
-      display: flex;
-      gap: 10px;
-    }
-
+    .form-control:focus { outline: none; border-color: var(--secondary-color); }
+    .form-control.invalid { border-color: var(--color-red); background-color: #fff5f5; }
+    .form-control.valid { border-color: var(--color-green); }
+    .yesno-group { display: flex; gap: 10px; }
     .btn-yesno {
       flex: 1;
       padding: 12px;
@@ -244,19 +139,8 @@
       color: #475569;
       transition: all 0.15s ease;
     }
-
-    .btn-yesno.active-oui {
-      background-color: var(--color-green);
-      border-color: #27ae60;
-      color: white;
-    }
-
-    .btn-yesno.active-non {
-      background-color: var(--color-red);
-      border-color: var(--primary-dark);
-      color: white;
-    }
-
+    .btn-yesno.active-oui { background-color: var(--color-green); border-color: #27ae60; color: white; }
+    .btn-yesno.active-non { background-color: var(--color-red); border-color: var(--primary-dark); color: white; }
     .btn-submit {
       width: 100%;
       padding: 14px;
@@ -270,26 +154,9 @@
       margin-top: 8px;
       box-shadow: 0 3px 8px rgba(217, 56, 41, 0.3);
     }
-
-    .btn-submit:hover {
-      background-color: var(--primary-dark);
-    }
-
-    .btn-submit:disabled {
-      background-color: #95a5a6;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .validation-msg {
-      color: var(--color-red);
-      font-size: 0.85rem;
-      font-weight: bold;
-      margin-top: 8px;
-      display: none;
-      text-align: center;
-    }
-
+    .btn-submit:hover { background-color: var(--primary-dark); }
+    .btn-submit:disabled { background-color: #95a5a6; cursor: not-allowed; box-shadow: none; }
+    .validation-msg { color: var(--color-red); font-size: 0.85rem; font-weight: bold; margin-top: 8px; display: none; text-align: center; }
     .timestamp-box {
       display: flex;
       justify-content: space-between;
@@ -300,7 +167,6 @@
       color: #7f8c8d;
       margin-bottom: 12px;
     }
-
     .btn-refresh {
       background: var(--secondary-color);
       color: white;
@@ -311,71 +177,15 @@
       font-weight: bold;
       cursor: pointer;
     }
-
-    .table-wrapper {
-      overflow-x: auto;
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    }
-
-    table.synth-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 650px;
-    }
-
-    table.synth-table th,
-    table.synth-table td {
-      padding: 8px 6px;
-      text-align: center;
-      border: 1px solid #eee;
-      font-size: 0.82rem;
-    }
-
-    table.synth-table th {
-      background: var(--secondary-color);
-      color: white;
-    }
-
-    td.sector-cell {
-      font-weight: bold;
-      background: #f8f9fa;
-      text-align: left;
-    }
-
-    .badge-ok {
-      background: #dcfce7;
-      color: #166534;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: bold;
-    }
-
-    .badge-ko {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: bold;
-    }
-
-    .badge-warn {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: bold;
-    }
-
-    .badge-trap-warn {
-      background: #ffedd5;
-      color: #9a3412;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: bold;
-    }
-    
+    .table-wrapper { overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); }
+    table.synth-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    table.synth-table th, table.synth-table td { padding: 8px 6px; text-align: center; border: 1px solid #eee; font-size: 0.82rem; }
+    table.synth-table th { background: var(--secondary-color); color: white; }
+    td.sector-cell { font-weight: bold; background: #f8f9fa; text-align: left; }
+    .badge-ok { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+    .badge-ko { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+    .badge-warn { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 4px; }
+    .badge-trap-warn { background: #ffedd5; color: #9a3412; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
     #sync-status {
       position: fixed;
       bottom: 15px;
@@ -391,8 +201,6 @@
   </style>
 </head>
 <body>
-
-  <!-- Modal de connexion -->
   <div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999;">
     <div style="background: white; padding: 30px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
       <img src="./logo-bloc.png" alt="Logo Traça Respi Bloc" style="width: 76px; height: 76px; border-radius: 10px; object-fit: cover; margin: 0 auto 12px auto; display: block;">
@@ -417,7 +225,6 @@
     </div>
   </div>
 
-  <!-- En-tête -->
   <header>
     <img src="./logo-bloc.png" alt="Logo Traça Respi Bloc" class="app-logo">
     <div>
@@ -426,45 +233,37 @@
     </div>
   </header>
 
-  <!-- Navigation par onglets -->
   <nav class="tabs">
     <button class="tab-btn active" id="btn-tab1" onclick="switchTab('tab1')">Saisie Traçabilité</button>
     <button class="tab-btn" id="btn-tab2" onclick="switchTab('tab2')">État par Salle</button>
   </nav>
 
-  <!-- ONGLET 1 : SAISIE GUIDÉE -->
   <div id="tab1" class="tab-content active">
     <div class="step-box">
       <div class="step-title">1. Sélectionnez votre secteur</div>
       <div class="grid-buttons" id="sectors-grid"></div>
     </div>
-
     <div class="step-box" id="rooms-box" style="display: none;">
       <div class="step-title">2. Sélectionnez votre salle</div>
       <div class="grid-buttons" id="rooms-grid"></div>
     </div>
-
     <div class="step-box" id="form-box" style="display: none;">
       <div class="step-title">3. Renseigner les consommables</div>
-
       <div class="room-banner">
         <div class="label">Vous enregistrez pour la salle :</div>
         <div class="value" id="confirm-room-label">-</div>
       </div>
-
       <form id="traca-form" onsubmit="submitTracaForm(event)">
         <div class="form-group">
           <label class="form-label" for="input-date">Date du changement</label>
           <input type="date" id="input-date" class="form-control" required>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="select-respi">Numéro d'inventaire Biomed du respi</label>
           <select id="select-respi" class="form-control" required>
             <option value="">Chargement des respirateurs...</option>
           </select>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="select-ref-tuyaux">Référence Tuyaux</label>
           <select id="select-ref-tuyaux" class="form-control" required>
@@ -473,19 +272,16 @@
             <option value="AL-1222-060.V012 [Altech]">AL-1222-060.V012 [Altech]</option>
           </select>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="input-lot">Numéro de lot</label>
-          <span class="form-hint">Format attendu : 4 chiffres, 4 chiffres, 2 chiffres (ex : 1111,2222,33)</span>
+          <span class="form-hint">Format attendu: 4 chiffres, 4 chiffres, 2 chiffres (ex: 1111,2222,33)</span>
           <input type="text" id="input-lot" class="form-control" placeholder="1111,2222,33" maxlength="12" inputmode="numeric" oninput="formatLotInput(this)" required>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="input-peremption">Date de péremption tuyaux</label>
-          <span class="form-hint">Format : MM-AAAA (ex : 03-2028)</span>
+          <span class="form-hint">Format: MM-AAAA (ex: 03-2028)</span>
           <input type="text" id="input-peremption" class="form-control" placeholder="MM-AAAA" maxlength="7" inputmode="numeric" oninput="formatPeremptionInput(this)" required>
         </div>
-
         <div class="form-group">
           <label class="form-label">Tuyaux / Filtre Machine / Capnomètre / Mapelson</label>
           <div class="yesno-group" id="group-tuyaux-filtre">
@@ -494,7 +290,6 @@
           </div>
           <input type="hidden" id="val-tuyaux-filtre" required>
         </div>
-
         <div class="form-group">
           <label class="form-label">Piège à eau</label>
           <div class="yesno-group" id="group-piege-eau">
@@ -503,27 +298,23 @@
           </div>
           <input type="hidden" id="val-piege-eau" required>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="select-signature">Signature IADE</label>
           <select id="select-signature" class="form-control" required>
             <option value="">Chargement de la liste IADE...</option>
           </select>
         </div>
-
         <p class="validation-msg" id="form-error-msg"></p>
         <button type="submit" class="btn-submit" id="btn-submit">Enregistrer la traçabilité</button>
       </form>
     </div>
   </div>
 
-  <!-- ONGLET 2 : SYNTHÈSE PAR SALLE -->
   <div id="tab2" class="tab-content">
     <div class="timestamp-box">
       <span id="timestamp-display"></span>
       <button type="button" class="btn-refresh" onclick="fetchSheetData()">Actualiser</button>
     </div>
-
     <div class="table-wrapper">
       <table class="synth-table">
         <thead>
@@ -551,19 +342,19 @@
     const VALID_PASS = "2974";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzjEFcv7UJc2qedV60JOoKCd1F8JFBm5qRdFoTe791cUms99PTWyhSxTvaWBkOqG1wkA/exec";
 
-   const MAPPING = [
-  { sector: "Urgences", icon: "🚨", rooms: ["S1", "S2"] },
-  { sector: "Neurochir", icon: "🧠", rooms: ["S3", "S4", "S5"] },
-  { sector: "Ophtalmo", icon: "👁️", rooms: ["S6", "S7"] },
-  { sector: "Uro", icon: "🚽", rooms: ["S8", "S9", "S20"] },
-  { sector: "Traumato", icon: "🔨", rooms: ["S10", "S15", "S16"] },
-  { sector: "Ortho", icon: "🦴", rooms: ["S11", "S12", "S13", "S14"] },
-  { sector: "Rép", icon: "👄", rooms: ["S17", "S18", "S19"] },
-  { sector: "Cardio", icon: "🫀", rooms: ["S21", "S22"] },
-  { sector: "Vasculaire", icon: "🩸", rooms: ["S23", "S24", "S25"] },
-  { sector: "Thorax", icon: "🫁", rooms: ["S26", "S27", "S28"] },
-  { sector: "NRI", icon: "☢️", rooms: ["SBiplan", "SMonoplan", "STDM"] }
-];
+    const MAPPING = [
+      { sector: "Urgences", icon: "🚨", rooms: ["S1", "S2"] },
+      { sector: "Neurochir", icon: "🧠", rooms: ["S3", "S4", "S5"] },
+      { sector: "Ophtalmo", icon: "👁️", rooms: ["S6", "S7"] },
+      { sector: "Uro", icon: "🩺", rooms: ["S8", "S9", "S20"] },
+      { sector: "Traumato", icon: "🦴", rooms: ["S10", "S15", "S16"] },
+      { sector: "Ortho", icon: "🦵", rooms: ["S11", "S12", "S13", "S14"] },
+      { sector: "Rép", icon: "🔬", rooms: ["S17", "S18", "S19"] },
+      { sector: "Cardio", icon: "❤️", rooms: ["S21", "S22"] },
+      { sector: "Vasculaire", icon: "🩸", rooms: ["S23", "S24", "S25"] },
+      { sector: "Thorax", icon: "🫁", rooms: ["S26", "S27", "S28"] },
+      { sector: "NRI", icon: "🧲", rooms: ["SBiplan", "SMonoplan", "STDM"] }
+    ];
 
     let selectedSector = null;
     let selectedRoom = null;
@@ -581,11 +372,8 @@
       const inputPass = document.getElementById("auth-pass").value.trim();
       const remember = document.getElementById("remember-me").checked;
       const errorMsg = document.getElementById("login-error");
-
       if (inputId === VALID_ID && inputPass === VALID_PASS) {
-        if (remember) {
-          localStorage.setItem("traca_respi_bloc_auth", "true");
-        }
+        if (remember) localStorage.setItem("traca_respi_bloc_auth", "true");
         errorMsg.style.display = "none";
         document.getElementById("login-overlay").style.display = "none";
       } else {
@@ -594,198 +382,163 @@
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-
-      if (tabId === 'tab1') {
-        document.getElementById('btn-tab1').classList.add('active');
-      } else if (tabId === 'tab2') {
-        document.getElementById('btn-tab2').classList.add('active');
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
+      if (tabId === "tab1") {
+        document.getElementById("btn-tab1").classList.add("active");
+      } else if (tabId === "tab2") {
+        document.getElementById("btn-tab2").classList.add("active");
         fetchSheetData();
       }
-      document.getElementById(tabId).classList.add('active');
+      document.getElementById(tabId).classList.add("active");
     }
 
-  function renderSectors() {
-  const grid = document.getElementById('sectors-grid');
-  grid.innerHTML = "";
-  MAPPING.forEach(item => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn-option';
-    btn.innerText = item.icon ? `${item.sector} ${item.icon}` : item.sector;
-    btn.onclick = function() { selectSector(item, btn); };
-    grid.appendChild(btn);
-  });
-}
-    
+    function renderSectors() {
+      const grid = document.getElementById("sectors-grid");
+      grid.innerHTML = "";
+      MAPPING.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-option";
+        btn.innerText = item.icon ? `${item.sector} ${item.icon}` : item.sector;
+        btn.onclick = () => selectSector(item, btn);
+        grid.appendChild(btn);
+      });
+    }
+
     function selectSector(item, btn) {
-      document.querySelectorAll('#sectors-grid .btn-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
+      document.querySelectorAll("#sectors-grid .btn-option").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
       selectedSector = item;
       selectedRoom = null;
-
-      document.getElementById('form-box').style.display = 'none';
-      const roomsBox = document.getElementById('rooms-box');
-      const roomsGrid = document.getElementById('rooms-grid');
+      document.getElementById("form-box").style.display = "none";
+      const roomsBox = document.getElementById("rooms-box");
+      const roomsGrid = document.getElementById("rooms-grid");
       roomsGrid.innerHTML = "";
-
       item.rooms.forEach(room => {
-        const rBtn = document.createElement('button');
-        rBtn.type = 'button';
-        rBtn.className = 'btn-option';
+        const rBtn = document.createElement("button");
+        rBtn.type = "button";
+        rBtn.className = "btn-option";
         rBtn.innerText = room;
-        rBtn.onclick = function() { selectRoom(room, rBtn); };
+        rBtn.onclick = () => selectRoom(room, rBtn);
         roomsGrid.appendChild(rBtn);
       });
-
-      roomsBox.style.display = 'block';
+      roomsBox.style.display = "block";
     }
 
     function selectRoom(room, btn) {
-      document.querySelectorAll('#rooms-grid .btn-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
+      document.querySelectorAll("#rooms-grid .btn-option").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
       selectedRoom = room;
-
-      document.getElementById('confirm-room-label').innerText = room + " — Secteur " + selectedSector.sector;
-      document.getElementById('form-box').style.display = 'block';
-      document.getElementById('form-error-msg').style.display = 'none';
-
-      const dateInput = document.getElementById('input-date');
-      if (!dateInput.value) {
-        dateInput.value = new Date().toISOString().slice(0, 10);
-      }
+      document.getElementById("confirm-room-label").innerText = `${room} - Secteur ${selectedSector.sector}`;
+      document.getElementById("form-box").style.display = "block";
+      document.getElementById("form-error-msg").style.display = "none";
+      const dateInput = document.getElementById("input-date");
+      if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
     }
 
     function formatLotInput(input) {
-      const digits = input.value.replace(/\D/g, '').slice(0, 10);
+      const digits = input.value.replace(/\D/g, "").slice(0, 10);
       let formatted = digits;
       if (digits.length > 4 && digits.length <= 8) {
-        formatted = digits.slice(0, 4) + ',' + digits.slice(4);
+        formatted = `${digits.slice(0, 4)},${digits.slice(4)}`;
       } else if (digits.length > 8) {
-        formatted = digits.slice(0, 4) + ',' + digits.slice(4, 8) + ',' + digits.slice(8, 10);
+        formatted = `${digits.slice(0, 4)},${digits.slice(4, 8)},${digits.slice(8, 10)}`;
       }
       input.value = formatted;
-
       const isValid = /^\d{4},\d{4},\d{2}$/.test(formatted);
-      input.classList.toggle('valid', isValid);
-      input.classList.toggle('invalid', formatted.length > 0 && !isValid);
+      input.classList.toggle("valid", isValid);
+      input.classList.toggle("invalid", formatted.length > 0 && !isValid);
     }
 
     function isPeremptionExpired(peremptionStr) {
-  const match = peremptionStr.match(/^(0[1-9]|1[0-2])-(20\d{2})$/);
-  if (!match) return false;
+      const match = peremptionStr.match(/^(0[1-9]|1[0-2])-(20\d{2})$/);
+      if (!match) return false;
+      const month = parseInt(match[1], 10);
+      const year = parseInt(match[2], 10);
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1;
+      return year < currentYear || (year === currentYear && month < currentMonth);
+    }
 
-  const month = parseInt(match[1], 10);
-  const year = parseInt(match[2], 10);
-
-  const now = new Date();
-  const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth() + 1;
-
-  return year < currentYear || (year === currentYear && month < currentMonth);
-}
-
-function formatPeremptionInput(input) {
-  const digits = input.value.replace(/\D/g, '').slice(0, 6);
-  let formatted = digits;
-  if (digits.length > 2) {
-    formatted = digits.slice(0, 2) + '-' + digits.slice(2, 6);
-  }
-  input.value = formatted;
-
-  const validFormat = /^(0[1-9]|1[0-2])-20\d{2}$/.test(formatted);
-  const expired = validFormat && isPeremptionExpired(formatted);
-  const isValid = validFormat && !expired;
-
-  input.classList.toggle('valid', isValid);
-  input.classList.toggle('invalid', formatted.length > 0 && !isValid);
-}
+    function formatPeremptionInput(input) {
+      const digits = input.value.replace(/\D/g, "").slice(0, 6);
+      let formatted = digits;
+      if (digits.length > 2) formatted = `${digits.slice(0, 2)}-${digits.slice(2, 6)}`;
+      input.value = formatted;
+      const validFormat = /^(0[1-9]|1[0-2])-20\d{2}$/.test(formatted);
+      const expired = validFormat && isPeremptionExpired(formatted);
+      const isValid = validFormat && !expired;
+      input.classList.toggle("valid", isValid);
+      input.classList.toggle("invalid", formatted.length > 0 && !isValid);
+    }
 
     function selectYesNo(field, value, btn) {
-      const groupId = field === 'tuyauxFiltre' ? 'group-tuyaux-filtre' : 'group-piege-eau';
-      const hiddenId = field === 'tuyauxFiltre' ? 'val-tuyaux-filtre' : 'val-piege-eau';
-
+      const groupId = field === "tuyauxFiltre" ? "group-tuyaux-filtre" : "group-piege-eau";
+      const hiddenId = field === "tuyauxFiltre" ? "val-tuyaux-filtre" : "val-piege-eau";
       const container = document.getElementById(groupId);
-      container.querySelectorAll('.btn-yesno').forEach(b => {
-        b.classList.remove('active-oui', 'active-non');
-      });
-
-      if (value === 'Oui') {
-        btn.classList.add('active-oui');
-      } else {
-        btn.classList.add('active-non');
-      }
+      container.querySelectorAll(".btn-yesno").forEach(b => b.classList.remove("active-oui", "active-non"));
+      btn.classList.add(value === "Oui" ? "active-oui" : "active-non");
       document.getElementById(hiddenId).value = value;
     }
 
     function formatFrenchDate(isoDateStr) {
       if (!isoDateStr) return "";
-      const [y, m, d] = isoDateStr.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-      return dateObj.toLocaleDateString('fr-FR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
+      const [y, m, d] = isoDateStr.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("fr-FR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
       });
     }
 
     function submitTracaForm(event) {
       event.preventDefault();
-      const errorMsg = document.getElementById('form-error-msg');
-      errorMsg.style.display = 'none';
+      const errorMsg = document.getElementById("form-error-msg");
+      errorMsg.style.display = "none";
 
-      if (!selectedRoom) {
-        showFormError("Veuillez sélectionner un secteur et une salle.");
-        return;
-      }
+      if (!selectedRoom) return showFormError("Veuillez sélectionner un secteur et une salle.");
 
-      const isoDate = document.getElementById('input-date').value;
-      const respi = document.getElementById('select-respi').value;
-      const refTuyaux = document.getElementById('select-ref-tuyaux').value;
-      const lot = document.getElementById('input-lot').value.trim();
-      const peremption = document.getElementById('input-peremption').value.trim();
-      const tuyauxFiltre = document.getElementById('val-tuyaux-filtre').value;
-      const piegeEau = document.getElementById('val-piege-eau').value;
-      const signature = document.getElementById('select-signature').value;
+      const isoDate = document.getElementById("input-date").value;
+      const respi = document.getElementById("select-respi").value;
+      const refTuyaux = document.getElementById("select-ref-tuyaux").value;
+      const lot = document.getElementById("input-lot").value.trim();
+      const peremption = document.getElementById("input-peremption").value.trim();
+      const tuyauxFiltre = document.getElementById("val-tuyaux-filtre").value;
+      const piegeEau = document.getElementById("val-piege-eau").value;
+      const signature = document.getElementById("select-signature").value;
 
       if (!/^\d{4},\d{4},\d{2}$/.test(lot)) {
-        showFormError("Le numéro de lot doit comporter 4 chiffres,4 chiffres,2 chiffres (ex : 1111,2222,33).");
-        document.getElementById('input-lot').focus();
-        return;
+        document.getElementById("input-lot").focus();
+        return showFormError("Le numéro de lot doit comporter 4 chiffres, 4 chiffres, 2 chiffres (ex : 1111,2222,33).");
       }
-
       if (!/^(0[1-9]|1[0-2])-20\d{2}$/.test(peremption)) {
-        showFormError("La date de péremption doit être au format MM-AAAA (ex : 03-2028).");
-        document.getElementById('input-peremption').focus();
-        return;
+        document.getElementById("input-peremption").focus();
+        return showFormError("La date de péremption doit être au format MM-AAAA (ex: 03-2028).");
       }
-
       if (isPeremptionExpired(peremption)) {
-        showFormError("La date de péremption (" + peremption + ") est déjà dépassée.");
-        document.getElementById('input-peremption').focus();
-        return;
+        document.getElementById("input-peremption").focus();
+        return showFormError(`La date de péremption (${peremption}) est déjà dépassée.`);
       }
-
       if (!tuyauxFiltre || !piegeEau) {
-        showFormError("Veuillez répondre Oui ou Non pour les tuyaux/filtres et le piège à eau.");
-        return;
+        return showFormError("Veuillez répondre Oui ou Non pour les tuyaux/filtres et le piège à eau.");
       }
 
-      const submitBtn = document.getElementById('btn-submit');
+      const submitBtn = document.getElementById("btn-submit");
       submitBtn.disabled = true;
-      document.getElementById('sync-status').innerText = "Enregistrement...";
+      document.getElementById("sync-status").innerText = "Enregistrement...";
 
       const formData = new URLSearchParams();
-      formData.append('room', selectedRoom);
-      formData.append('date', formatFrenchDate(isoDate));
-      formData.append('respi', respi);
-      formData.append('refTuyaux', refTuyaux);
-      formData.append('lot', lot);
-      formData.append('peremption', peremption);
-      formData.append('tuyauxFiltre', tuyauxFiltre);
-      formData.append('piegeEau', piegeEau);
-      formData.append('signature', signature);
+      formData.append("room", selectedRoom);
+      formData.append("date", formatFrenchDate(isoDate));
+      formData.append("respi", respi);
+      formData.append("refTuyaux", refTuyaux);
+      formData.append("lot", lot);
+      formData.append("peremption", peremption);
+      formData.append("tuyauxFiltre", tuyauxFiltre);
+      formData.append("piegeEau", piegeEau);
+      formData.append("signature", signature);
 
       fetch(SCRIPT_URL, {
         method: "POST",
@@ -793,68 +546,62 @@ function formatPeremptionInput(input) {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString()
       })
-      .then(() => {
-        document.getElementById('sync-status').innerText = "Enregistré (" + selectedRoom + ") !";
-        alert("Traçabilité enregistrée avec succès pour la salle " + selectedRoom + " !");
-        resetFormAfterSubmit();
-        setTimeout(fetchSheetData, 1500);
-      })
-      .catch(err => {
-        console.error("Erreur d'envoi :", err);
-        document.getElementById('sync-status').innerText = "Erreur de synchronisation";
-        showFormError("Erreur réseau lors de l'enregistrement. Vérifiez votre connexion.");
-      })
-      .finally(() => {
-        submitBtn.disabled = false;
-      });
+        .then(() => {
+          document.getElementById("sync-status").innerText = `Enregistré (${selectedRoom}) !`;
+          alert(`Traçabilité enregistrée avec succès pour la salle ${selectedRoom} !`);
+          resetFormAfterSubmit();
+          setTimeout(fetchSheetData, 1500);
+        })
+        .catch(err => {
+          console.error("Erreur d'envoi :", err);
+          document.getElementById("sync-status").innerText = "Erreur de synchronisation";
+          showFormError("Erreur réseau lors de l'enregistrement. Vérifiez votre connexion.");
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+        });
     }
 
     function showFormError(msg) {
-      const errorMsg = document.getElementById('form-error-msg');
+      const errorMsg = document.getElementById("form-error-msg");
       errorMsg.innerText = msg;
-      errorMsg.style.display = 'block';
+      errorMsg.style.display = "block";
     }
 
     function resetFormAfterSubmit() {
-      document.getElementById('select-respi').value = "";
-      document.getElementById('select-ref-tuyaux').value = "";
-      const lotInput = document.getElementById('input-lot');
+      document.getElementById("select-respi").value = "";
+      document.getElementById("select-ref-tuyaux").value = "";
+      const lotInput = document.getElementById("input-lot");
       lotInput.value = "";
-      lotInput.classList.remove('valid', 'invalid');
-
-      const perempInput = document.getElementById('input-peremption');
+      lotInput.classList.remove("valid", "invalid");
+      const perempInput = document.getElementById("input-peremption");
       perempInput.value = "";
-      perempInput.classList.remove('valid', 'invalid');
-
-      document.getElementById('val-tuyaux-filtre').value = "";
-      document.getElementById('val-piege-eau').value = "";
-      document.querySelectorAll('.btn-yesno').forEach(b => b.classList.remove('active-oui', 'active-non'));
+      perempInput.classList.remove("valid", "invalid");
+      document.getElementById("val-tuyaux-filtre").value = "";
+      document.getElementById("val-piege-eau").value = "";
+      document.querySelectorAll(".btn-yesno").forEach(b => b.classList.remove("active-oui", "active-non"));
     }
 
     function fetchSheetData() {
       if (!SCRIPT_URL || SCRIPT_URL === "VOTRE_URL_APPS_SCRIPT_ICI") {
-        document.getElementById('sync-status').innerText = "URL Script à configurer";
+        document.getElementById("sync-status").innerText = "URL Script à configurer";
         return;
       }
-
-      document.getElementById('sync-status').innerText = "Synchronisation...";
+      document.getElementById("sync-status").innerText = "Synchronisation...";
       fetch(SCRIPT_URL)
-        .then(response => response.json())
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
         .then(data => {
-          if (data.respiList) {
-            populateDropdown('select-respi', data.respiList, "-- Sélectionner le respirateur --");
-          }
-          if (data.iadeList) {
-            populateDropdown('select-signature', data.iadeList, "-- Sélectionner votre nom --");
-          }
-          if (data.latestByRoom) {
-            updateSynthTable(data.latestByRoom);
-          }
-          document.getElementById('sync-status').innerText = "À jour";
+          if (data.respiList) populateDropdown("select-respi", data.respiList, "-- Sélectionner le respirateur --");
+          if (data.iadeList) populateDropdown("select-signature", data.iadeList, "-- Sélectionner votre nom --");
+          if (data.latestByRoom) updateSynthTable(data.latestByRoom);
+          document.getElementById("sync-status").innerText = "À jour";
         })
         .catch(err => {
           console.error("Erreur de récupération :", err);
-          document.getElementById('sync-status').innerText = "Hors ligne";
+          document.getElementById("sync-status").innerText = "Hors ligne";
         });
     }
 
@@ -863,135 +610,113 @@ function formatPeremptionInput(input) {
       const currentVal = select.value;
       select.innerHTML = `<option value="">${placeholder}</option>`;
       items.forEach(item => {
-        const opt = document.createElement('option');
+        const opt = document.createElement("option");
         opt.value = item;
         opt.innerText = item;
         select.appendChild(opt);
       });
-      if (currentVal && items.includes(currentVal)) {
-        select.value = currentVal;
-      }
+      if (currentVal && items.includes(currentVal)) select.value = currentVal;
     }
 
     function renderSynthTableSkeleton() {
-      const tbody = document.getElementById('synth-tbody');
+      const tbody = document.getElementById("synth-tbody");
       tbody.innerHTML = "";
       MAPPING.forEach(item => {
         item.rooms.forEach((room, idx) => {
-          const tr = document.createElement('tr');
+          const tr = document.createElement("tr");
           if (idx === 0) {
-            const tdSec = document.createElement('td');
-            tdSec.className = 'sector-cell';
+            const tdSec = document.createElement("td");
+            tdSec.className = "sector-cell";
             tdSec.rowSpan = item.rooms.length;
             tdSec.innerText = item.sector;
             tr.appendChild(tdSec);
           }
-
-          const tdRoom = document.createElement('td');
-          tdRoom.style.fontWeight = 'bold';
+          const tdRoom = document.createElement("td");
+          tdRoom.style.fontWeight = "bold";
           tdRoom.innerText = room;
           tr.appendChild(tdRoom);
 
-          ['date', 'respi', 'ref', 'lot', 'peremp', 'checks', 'sig'].forEach(col => {
-            const td = document.createElement('td');
-            td.id = `cell-room-{col}`;
-            td.innerText = '-';
+          ["date", "respi", "ref", "lot", "peremp", "checks", "sig"].forEach(col => {
+            const td = document.createElement("td");
+            td.id = `cell-${room}-${col}`;
+            td.innerText = "-";
             tr.appendChild(td);
           });
-
           tbody.appendChild(tr);
         });
       });
     }
 
     function parseEntryDate(dateStr) {
-  if (!dateStr) return null;
+      if (!dateStr) return null;
+      const isoMatch = String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
 
-  // Format ISO AAAA-MM-JJ
-  const isoMatch = String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (isoMatch) {
-    return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
-  }
+      const slashMatch = String(dateStr).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (slashMatch) return new Date(Number(slashMatch[3]), Number(slashMatch[2]) - 1, Number(slashMatch[1]));
 
-  // Format JJ/MM/AAAA ou JJ-MM-AAAA
-  const slashMatch = String(dateStr).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-  if (slashMatch) {
-    return new Date(Number(slashMatch[3]), Number(slashMatch[2]) - 1, Number(slashMatch[1]));
-  }
-
-  // Format français ex : "8 décembre 2026"
-  const monthsFr = {
-    janvier: 0, février: 1, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5,
-    juillet: 6, août: 7, aout: 7, septembre: 8, octobre: 9, novembre: 10, décembre: 11, decembre: 11
-  };
-  const frMatch = String(dateStr).trim().toLowerCase().match(/^(\d{1,2})\s+([a-zéûôà]+)\s+(\d{4})$/);
-  if (frMatch && monthsFr[frMatch[2]] !== undefined) {
-    return new Date(Number(frMatch[3]), monthsFr[frMatch[2]], Number(frMatch[1]));
-  }
-
-  const fallback = new Date(dateStr);
-  return isNaN(fallback.getTime()) ? null : fallback;
-}
-
-function getDaysElapsed(dateStr) {
-  const parsed = parseEntryDate(dateStr);
-  if (!parsed) return null;
-
-  const now = new Date();
-  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const entryMidnight = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
-  const diffMs = todayMidnight - entryMidnight;
-
-  return Math.floor(diffMs / (1000 * 60 * 60 * 24));
-}
-
-function updateSynthTable(latestByRoom) {
-  Object.keys(latestByRoom).forEach(room => {
-    const info = latestByRoom[room];
-    if (!info) return;
-
-    const daysElapsed = getDaysElapsed(info.date);
-    const isCircuitOverdue = daysElapsed !== null && daysElapsed >= 8;
-    const isTrapOverdue = daysElapsed !== null && daysElapsed >= 30;
-
-    const dateCell = document.getElementById(`cell-${room}-date`);
-    if (dateCell) {
-      if (!info.date) {
-        dateCell.innerText = '-';
-      } else if (isCircuitOverdue) {
-        dateCell.innerHTML = `info.date<spanclass="badge-warn">{daysElapsed} j</span>`;
-      } else {
-        dateCell.innerText = info.date;
+      const monthsFr = {
+        janvier: 0, février: 1, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5,
+        juillet: 6, août: 7, aout: 7, septembre: 8, octobre: 9, novembre: 10, décembre: 11, decembre: 11
+      };
+      const frMatch = String(dateStr).trim().toLowerCase().match(/^(\d{1,2})\s+([a-zéûôà]+)\s+(\d{4})$/);
+      if (frMatch && monthsFr[frMatch[2]] !== undefined) {
+        return new Date(Number(frMatch[3]), monthsFr[frMatch[2]], Number(frMatch[1]));
       }
+      const fallback = new Date(dateStr);
+      return isNaN(fallback.getTime()) ? null : fallback;
     }
 
-    setCellText(`cell-${room}-respi`, info.respi || '-');
-    setCellText(`cell-${room}-ref`, info.refTuyaux || '-');
-    setCellText(`cell-${room}-lot`, info.lot || '-');
-    setCellText(`cell-${room}-peremp`, info.peremption || '-');
-    setCellText(`cell-${room}-sig`, info.signature || '-');
-
-    const checkCell = document.getElementById(`cell-${room}-checks`);
-    if (checkCell) {
-      const fBadge = info.tuyauxFiltre === 'Oui'
-        ? '<span class="badge-ok">Circuit: Oui</span>'
-        : (info.tuyauxFiltre ? `<span class="badge-ko">Circuit: ${info.tuyauxFiltre}</span>` : '-');
-
-      let pBadge = '';
-      if (info.piegeEau) {
-        const trapStatus = info.piegeEau === 'Oui'
-          ? `<span class="badge-ok">Piège: Oui</span>`
-          : `<span class="badge-ko">Piège: ${info.piegeEau}</span>`;
-        const trapAlert = isTrapOverdue
-          ? ` <span class="badge-trap-warn">Piège &gt;= 30 j (${daysElapsed} j)</span>`
-          : '';
-        pBadge = `trapStatus{trapAlert}`;
-      }
-
-      checkCell.innerHTML = `${fBadge} ${pBadge}`.trim();
+    function getDaysElapsed(dateStr) {
+      const parsed = parseEntryDate(dateStr);
+      if (!parsed) return null;
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const entryMidnight = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+      return Math.floor((todayMidnight - entryMidnight) / (1000 * 60 * 60 * 24));
     }
-  });
-}
+
+    function updateSynthTable(latestByRoom) {
+      Object.keys(latestByRoom).forEach(room => {
+        const info = latestByRoom[room];
+        if (!info) return;
+        const daysElapsed = getDaysElapsed(info.date);
+        const isCircuitOverdue = daysElapsed !== null && daysElapsed >= 8;
+        const isTrapOverdue = daysElapsed !== null && daysElapsed >= 30;
+
+        const dateCell = document.getElementById(`cell-${room}-date`);
+        if (dateCell) {
+          if (!info.date) {
+            dateCell.innerText = "-";
+          } else if (isCircuitOverdue) {
+            dateCell.innerHTML = `${info.date} <span class="badge-warn">${daysElapsed} j</span>`;
+          } else {
+            dateCell.innerText = info.date;
+          }
+        }
+        setCellText(`cell-${room}-respi`, info.respi || "-");
+        setCellText(`cell-${room}-ref`, info.refTuyaux || "-");
+        setCellText(`cell-${room}-lot`, info.lot || "-");
+        setCellText(`cell-${room}-peremp`, info.peremption || "-");
+        setCellText(`cell-${room}-sig`, info.signature || "-");
+
+        const checkCell = document.getElementById(`cell-${room}-checks`);
+        if (checkCell) {
+          const fBadge = info.tuyauxFiltre === "Oui"
+            ? '<span class="badge-ok">Circuit: Oui</span>'
+            : (info.tuyauxFiltre ? `<span class="badge-ko">Circuit: ${info.tuyauxFiltre}</span>` : "-");
+          let pBadge = "";
+          if (info.piegeEau) {
+            const trapStatus = info.piegeEau === "Oui"
+              ? '<span class="badge-ok">Piège: Oui</span>'
+              : `<span class="badge-ko">Piège: ${info.piegeEau}</span>`;
+            const trapAlert = isTrapOverdue ? ` <span class="badge-trap-warn">Piège &gt;= 30 j (${daysElapsed} j)</span>` : "";
+            pBadge = trapStatus + trapAlert;
+          }
+          checkCell.innerHTML = `${fBadge} ${pBadge}`.trim();
+        }
+      });
+    }
 
     function setCellText(id, text) {
       const el = document.getElementById(id);
@@ -1002,16 +727,14 @@ function updateSynthTable(latestByRoom) {
       checkAuthOnLoad();
       renderSectors();
       renderSynthTableSkeleton();
-
-      const today = new Date().toLocaleDateString('fr-FR', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
+      const today = new Date().toLocaleDateString("fr-FR", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
       });
-      document.getElementById('timestamp-display').innerText = 'Date du jour : ' + today;
-      document.getElementById('input-date').value = new Date().toISOString().slice(0, 10);
-
+      document.getElementById("timestamp-display").innerText = "Date du jour : " + today;
+      document.getElementById("input-date").value = new Date().toISOString().slice(0, 10);
       fetchSheetData();
     });
   </script>
