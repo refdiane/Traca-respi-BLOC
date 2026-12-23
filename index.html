@@ -359,12 +359,20 @@
     let selectedSector = null;
     let selectedRoom = null;
 
-    function checkAuthOnLoad() {
-      const savedAuth = localStorage.getItem("traca_respi_bloc_auth");
-      if (savedAuth === "true") {
-        document.getElementById("login-overlay").style.display = "none";
-      }
-    }
+   function checkAuthOnLoad() {
+  if (localStorage.getItem("traca_respi_bloc_auth") === "true") {
+    document.getElementById("login-overlay").style.display = "none";
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const expectedToken = btoa(`${VALID_ID}:${VALID_PASS}`);
+  if (params.get("from") === "app-pasteur" && params.get("auth") === expectedToken) {
+    localStorage.setItem("traca_respi_bloc_auth", "true");
+    history.replaceState(null, "", window.location.pathname);
+    document.getElementById("login-overlay").style.display = "none";
+  }
+}
 
     function handleLogin(event) {
       event.preventDefault();
